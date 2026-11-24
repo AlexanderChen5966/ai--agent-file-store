@@ -2,7 +2,7 @@
 name: flutter-ui-compare
 description: 把網頁畫面（React 等 DOM 畫面）與 Flutter Web 的同一頁並排量測比對，產出逐元素的座標對照表與差異清單。用在 Flutter 頁面改寫成網頁後要驗證「與 Flutter 畫面一致」、使用者說畫面跟 Flutter 不一樣、或改了共用元件／全站樣式後要重比已遷移的頁面時。只比畫面，程式對不對由 stack-review 負責。觸發詞：並排比對、跟 Flutter 比、與 Flutter 一致、畫面比對。
 metadata:
-  version: 0.1.5
+  version: 0.1.6
   last-updated: 2026-11-20
   source: 整理自 b2b-manager React 遷移的實測（跨專案記憶 reference_flutter_web_ui_compare）
 ---
@@ -83,6 +83,8 @@ Chrome 擴充功能連不上時停下來告訴使用者，請他重連或改提�
 ```
 
 修改由使用者決定後才動手；修完重跑第 3～7 步受影響的元素。動到共用元件或全站樣式時，已遷移的其他頁面也要重比。
+
+**修正要動到共用元件或全站樣式時（design-system 元件、共用 widget、全站 CSS、theme、design token），commit 之前先跑 `doubt-check`**：用改好但還沒 commit 的 diff 當產物，主張寫成「不會讓已遷移的 A、B、C 頁改變」。比對後的修正不在任務文件裡、沒有「需 doubt-check」標記，不主動跑就不會觸發（2026-11-24 帳戶異動紀錄：比對後改了 `SLSelect` 的預設行為，到 stack-review 才補審）。只改這一頁自己的檔案不用跑。
 
 ## 收尾
 
