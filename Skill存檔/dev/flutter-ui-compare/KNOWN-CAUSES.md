@@ -19,3 +19,6 @@
 | icon 後面的文字左右偏移幾 px | Flutter `FaIcon` 的寬度＝字形寬（不是正方形，`font_awesome_flutter/lib/src/fa_icon.dart`）；Pro icon 換成免費 icon 時字形寬不同（例：`solidMemoCircleInfo` 576/512×24＝27、`faFileLines` 384/512×24＝18） | 查兩個 icon 的 viewBox 寬度 ×（icon 大小／512），相減等於偏移量 | 網頁 icon 外包一層，寬度設成 Pro 字形的寬（b2b-manager 是 `IconLabel` 的 `iconWidth`） |
 | 粗體字筆畫不同 | Flutter 打包了各字重的字型檔，網頁只宣告 Regular、粗體由瀏覽器合成 | 查網頁 `@font-face` 宣告了哪些字重 | 由使用者決定 |
 | 日期在某些瀏覽器顯示錯誤 | 後端回 `yyyy-MM-dd HH:mm:ss`（空白分隔），Safari 的 `new Date()` 不接受 | 看實際回應的日期字串 | 解析前轉成 ISO 格式 |
+| Flutter 表格的長文字（日期時間、長名稱）換成兩行、第二行被裁掉一半，網頁是一行 | Flutter 儲存格左右各有內距（b2b-manager `DataCellWithTip` 左右 8），加上字距後放不下就換行；列高固定、上下內距又佔掉高度，第二行只剩半截 | 欄寬 − 欄距 − 左右內距，和文字寬比較；看 Flutter 儲存格 widget 的 padding | Flutter 既有問題，由使用者決定照做或維持一行（b2b-manager 帳戶異動紀錄：維持一行） |
+| 對話框一打開，裡面第一個下拉或輸入框就是聚焦框線（Flutter 是一般框線） | UI 套件的對話框焦點鎖會把焦點放進第一個可聚焦的元素（antd Modal） | 打開後讀 `document.activeElement` | 關掉焦點鎖（antd 6：`focusable={{ trap: false }}`），焦點留在對話框本身 |
+| 某個下拉的選項比網頁高（例：49 對 40），同一頁其他下拉一致 | Flutter 那個下拉自訂了 `optionBuilder`，用 `ListTile`（最小高 48）加分隔線，不走元件預設的選項 | 讀該下拉有沒有傳 `optionBuilder`；量相鄰兩個選項的間距 | 網頁那個下拉單獨設選項最小高，照實測的間距（b2b-manager `SLSelect` 的 `optionHeight`） |
