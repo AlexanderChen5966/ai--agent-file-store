@@ -17,6 +17,8 @@
 | 下拉選單可見高度差很多 | UI 套件的選單高度上限和 Flutter 元件不同（antd Select 預設 256） | 讀 Flutter 下拉元件的上限 | 設定網頁元件的選單高度 |
 | icon 粗細或形狀略有不同 | 兩邊 icon 字型版本不同（例：FontAwesome Pro 對免費版） | 比對兩邊載入的字型檔 | 由使用者決定 |
 | icon 後面的文字左右偏移幾 px | Flutter `FaIcon` 的寬度＝字形寬（不是正方形，`font_awesome_flutter/lib/src/fa_icon.dart`）；Pro icon 換成免費 icon 時字形寬不同（例：`solidMemoCircleInfo` 576/512×24＝27、`faFileLines` 384/512×24＝18） | 查兩個 icon 的 viewBox 寬度 ×（icon 大小／512），相減等於偏移量 | 網頁 icon 外包一層，寬度設成 Pro 字形的寬（b2b-manager 是 `IconLabel` 的 `iconWidth`） |
+| icon 後面的文字偏 2～5px，且這個 icon 在 Flutter 是 `Icon(FontAwesomeIcons.x)`（不是 `FaIcon`） | Material `Icon` 佔 size×size 的正方形、字形置中，文字固定在 icon 左緣＋size＋間距；網頁的 FontAwesome 寬度是字形寬 | 讀 Flutter 原始碼是 `Icon` 還是 `FaIcon`；Flutter 文字 x − icon 左緣 = size＋間距 | 網頁 icon 外包一層 size×size、置中（b2b-manager 幫助中心卡片表頭：faComments 25 寬、faBookBookmark 17.5 寬，都包成 20×20） |
+| 有底色或框線的區塊（例：搜尋符合的項目）Flutter 只包到文字寬，網頁撐滿整列 | Flutter `Column(crossAxisAlignment: start)` 給子元件寬鬆的寬度限制，`Container` 只長到內容寬；網頁的 block 元素預設撐滿 | 讀外層 `Column` 的 `crossAxisAlignment`；量 Flutter 區塊寬 = 內容寬＋左右內距 | 網頁區塊加 `width: fit-content`（`max-width: 100%`）（b2b-manager 幫助中心常見問題） |
 | 粗體字筆畫不同 | Flutter 打包了各字重的字型檔，網頁只宣告 Regular、粗體由瀏覽器合成 | 查網頁 `@font-face` 宣告了哪些字重 | 由使用者決定 |
 | 日期在某些瀏覽器顯示錯誤 | 後端回 `yyyy-MM-dd HH:mm:ss`（空白分隔），Safari 的 `new Date()` 不接受 | 看實際回應的日期字串 | 解析前轉成 ISO 格式 |
 | Flutter 表格的長文字（日期時間、長名稱）換成兩行、第二行被裁掉一半，網頁是一行 | Flutter 儲存格左右各有內距（b2b-manager `DataCellWithTip` 左右 8），加上字距後放不下就換行；列高固定、上下內距又佔掉高度，第二行只剩半截 | 欄寬 − 欄距 − 左右內距，和文字寬比較；看 Flutter 儲存格 widget 的 padding | Flutter 既有問題，由使用者決定照做或維持一行（b2b-manager 帳戶異動紀錄：維持一行） |

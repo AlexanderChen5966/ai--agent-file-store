@@ -2,8 +2,8 @@
 name: flutter-ui-compare
 description: 把網頁畫面（React 等 DOM 畫面）與 Flutter Web 的同一頁並排量測比對，產出逐元素的座標對照表與差異清單。用在 Flutter 頁面改寫成網頁後要驗證「與 Flutter 畫面一致」、使用者說畫面跟 Flutter 不一樣、或改了共用元件／全站樣式後要重比已遷移的頁面時。只比畫面，程式對不對由 stack-review 負責。觸發詞：並排比對、跟 Flutter 比、與 Flutter 一致、畫面比對。
 metadata:
-  version: 0.1.6
-  last-updated: 2026-11-20
+  version: 0.1.7
+  last-updated: 2026-11-25
   source: 整理自 b2b-manager React 遷移的實測（跨專案記憶 reference_flutter_web_ui_compare）
 ---
 
@@ -45,6 +45,7 @@ Chrome 擴充功能連不上時停下來告訴使用者，請他重連或改提�
 
 ### 4. 量 Flutter 這一邊
 
+0. **先試 semantics 樹**：在 Flutter 分頁執行 `document.querySelector('flt-semantics-placeholder')?.click()`，等 1～2 秒後每個文字與按鈕都有 `flt-semantics` 節點，`getBoundingClientRect()` 直接是 CSS px（文字節點的高就是 Flutter 的行高）。量得到的元素用這個，比截圖換算準；量不到的（底色、框線、icon、陰影）再用下面的截圖換算。開啟後會留在該分頁到重新整理為止
 1. 截圖後先求比例：截圖座標系會隨視窗與分頁變動，用一個已知尺寸的元素（原始碼寫死的表頭高、欄位寬）算出「截圖 px ÷ CSS px」，每張截圖重算。
 2. 用比例把每個元素的座標換算成 CSS px。
 3. 寬度、字寬這類差幾 px 就有意義的量，用 `zoom` 取該區域的原生解析度再量，兩邊取同一個 CSS 範圍並排；從縮小的截圖估寬誤差可達 10%。
