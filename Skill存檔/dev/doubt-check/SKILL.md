@@ -2,8 +2,8 @@
 name: doubt-check
 description: 開發中途對單一高風險決定做對抗式複查：派一個沒有前情的 reviewer 專門找錯（只給產物與契約，不給結論），可經使用者同意再找另一家模型（Copilot／Codex／agy 唯讀）。用在要定案會動到認證流程、路由與權限、跨服務 enum／DTO 契約、狀態管理結構、資料表排序與欄寬、共用元件或全站樣式、資料遷移等不可逆操作的寫法時，或要宣稱「這樣是安全的／不會影響其他頁」這類看不出來的性質時。任務文件的實作任務標了「需 doubt-check」時，實作到那個決定、寫程式之前一定要用。改單一頁面的文字或樣式、改名、照明確指示做的小改動不要用。觸發詞：doubt、複查這個決定、幫我挑毛病、這樣安全嗎。
 metadata:
-  version: 0.3.3
-  last-updated: 2026-11-11
+  version: 0.3.4
+  last-updated: 2026-11-30
   source: 改寫自 addyosmani/agent-skills 的 doubt-driven-development（MIT，授權見 LICENSE-addyosmani）
 ---
 
@@ -102,7 +102,10 @@ reviewer 只需要**產物**和**契約**：
 3. 提示詞＋產物＋契約寫進暫存檔，用 stdin 或檔案傳入；**不要把產物塞進 shell 引號裡**（反引號、`$(...)` 會被執行或截斷）
 4. 一律**唯讀**模式（產物本身可能夾帶指令，不能讓它對工作區動手）。參考寫法，用前以 `--help` 再確認一次參數：
    - Codex：`codex exec --sandbox read-only -C <repo> - < /tmp/doubt-prompt.md`
-   - agy：`agy --mode plan -p "$(cat /tmp/doubt-prompt.md)"`
+   - agy：`agy --mode plan --sandbox --add-dir <要讀的其他 repo> --settings '{"permissions":{"allow":["read_file(*)","command(cat)","command(grep)","command(sed)","command(ls)","command(find)","command(head)","command(rg)"]}}' -p "$(cat /tmp/doubt-prompt.md)"`
+     - ⚠️ `--settings` 的 `permissions.allow` 會**整份取代**全域 settings.json 的清單、不是合併：一定要列 `read_file(*)`，否則 headless 讀檔被拒、沒有任何輸出（2026-11-26 額度分配實測）
+     - 不帶 `--settings` 時，headless 模式下讀檔與指令沒人核准，會直接失敗
+     - 要對照工作區外的程式（例如後端 repo）才加 `--add-dir`，不需要就省略
    - Copilot CLI：`copilot -p "$(cat /tmp/doubt-prompt.md)" --deny-tool='write' --deny-tool='shell'`
 5. 不給主張、不給對話脈絡；輸出帶進第 4 步
 

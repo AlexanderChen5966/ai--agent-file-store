@@ -1,6 +1,6 @@
 # Skill 索引總覽
 
-> 整理日期：2026-05-25（最後更新：2026-11-25 — flutter-ui-compare v0.1.7：KNOWN-CAUSES 補 2 條（Material `Icon` 佔正方形、`Column` 靠左時方框只包到內容寬），第 4 步加「先試 semantics 樹」量 Flutter 座標；2026-11-24 — 「doubt-check 跑太晚」改成強制步驟（v3 追蹤表 8.4 判斷）：flutter-ui-compare v0.1.6 比對後修正動到共用元件時 commit 前先跑 doubt-check；doubt-check v0.3.3 常見藉口補「改動才幾行，先寫完再審」；2026-11-24 — flutter-ui-compare v0.1.5：KNOWN-CAUSES 補 3 條（Flutter 表格長文字換行被裁、對話框打開就聚焦框線、單一下拉選項較高）；2026-11-20 — flutter-ui-compare v0.1.4：KNOWN-CAUSES 補「同一個元件在不同頁面文字差 1px」（置中後落在半像素）；2026-11-20 — flutter-ui-compare v0.1.3：KNOWN-CAUSES 補「多行輸入框第一行文字比 Flutter 高約 20px」（Flutter 輸入元件空 title 仍佔一行）；2026-11-19 — raw-pipeline v1.10.0：建條目改三條路徑（單篇 ≥50 獨立建／同主題合計 ≥50 合併建／低分補進既有條目），新增待合併清單 outputs/raw-pipeline-pending.md；2026-11-19 — flutter-ui-compare v0.1.2：KNOWN-CAUSES 補「icon 後面的文字左右偏移」（FaIcon 寬度＝字形寬，Pro 換免費 icon 會偏移）；2026-11-13 — 流程 v5（借 slc marketplace 的做法）：requirements v1.8.0、stack-review v1.10.0 改薄入口（細節移到 references/），doc-update v1.4.0 加提議編號、記憶附查證、單向門判準；新增設計類 3 個：anti-ai-look v0.1.0、design-review v0.1.0、design-md-init v0.1.0；個人 plugin 新增 design／research／teaching，marketplace 搬到 `~/.agents/marketplace/`，見「作用中安裝位置」；2026-11-11 — plugin 補測後修正：stack-review v1.9.0 加 React web 清單、requirements v1.7.3、doc-update v1.3.1、figma-to-requirements v1.0.2、project-documentation v2.2.2、tdd 本機修改、新增 flutter-ui-compare v0.1.1；Claude Code 改由個人 plugin 載入，見「作用中安裝位置」；2026-11-11 — stack-review v1.8.0 加 iOS 與 React Native 清單；2026-11-11 — 四個 v3 機制加退場條件：doc-update v1.3.0 Step 8 結案補追蹤、doubt-check v0.3.2；2026-11-11 — doubt-check v0.3.1 加退場條件；2026-11-11 — 共用元件／全站樣式納入 doubt-check：requirements v1.7.2、doubt-check v0.3.0；2026-11-11 — source-driven 補「官方文件不全以 lock 版本型別為準」：requirements v1.7.1、stack-review v1.7.1；2026-11-11 — doubt-check 改由任務文件標記觸發：requirements v1.7.0、stack-review v1.7.0、doubt-check v0.2.0；2026-11-09 — 借來的做法整合（流程 v3）：requirements v1.6.0、stack-review v1.6.0、doc-update v1.2.0、新增 doubt-check v0.1.0；2026-11-09 — Matt Pocock 截長補短：新增 mattpocock-skills（7 個共用）；requirements v1.5.0 需求模糊叫 grilling；stack-review v1.5.0 加 spec 審查；2026-10-21 — point-reading-diy v0.4.0：打包流程完成、Dear Zoo 實測成功；multiagent-handoff v0.6.0 加「建議記憶」（銜接長期記憶 `~/.agents/memory/`）；handoff 改名為 multiagent-handoff v0.5.0；2026-10-20 新增 handoff v0.4.1：跨 AI agent 專案接力；7 個自訂 skill 改為跨工具共用安裝於 `~/.agents/skills/`，ai-pair 留在 Claude，見「作用中安裝位置」）
+> 整理日期：2026-05-25（最後更新：2026-11-30 — doubt-check v0.3.4：agy 參考指令補 `--sandbox`、`--settings` 唯讀權限清單、`--add-dir`（原指令 headless 讀檔被拒）；2026-11-25 — flutter-ui-compare v0.1.7：KNOWN-CAUSES 補 2 條（Material `Icon` 佔正方形、`Column` 靠左時方框只包到內容寬），第 4 步加「先試 semantics 樹」量 Flutter 座標；2026-11-24 — 「doubt-check 跑太晚」改成強制步驟（v3 追蹤表 8.4 判斷）：flutter-ui-compare v0.1.6 比對後修正動到共用元件時 commit 前先跑 doubt-check；doubt-check v0.3.3 常見藉口補「改動才幾行，先寫完再審」；2026-11-24 — flutter-ui-compare v0.1.5：KNOWN-CAUSES 補 3 條（Flutter 表格長文字換行被裁、對話框打開就聚焦框線、單一下拉選項較高）；2026-11-20 — flutter-ui-compare v0.1.4：KNOWN-CAUSES 補「同一個元件在不同頁面文字差 1px」（置中後落在半像素）；2026-11-20 — flutter-ui-compare v0.1.3：KNOWN-CAUSES 補「多行輸入框第一行文字比 Flutter 高約 20px」（Flutter 輸入元件空 title 仍佔一行）；2026-11-19 — raw-pipeline v1.10.0：建條目改三條路徑（單篇 ≥50 獨立建／同主題合計 ≥50 合併建／低分補進既有條目），新增待合併清單 outputs/raw-pipeline-pending.md；2026-11-19 — flutter-ui-compare v0.1.2：KNOWN-CAUSES 補「icon 後面的文字左右偏移」（FaIcon 寬度＝字形寬，Pro 換免費 icon 會偏移）；2026-11-13 — 流程 v5（借 slc marketplace 的做法）：requirements v1.8.0、stack-review v1.10.0 改薄入口（細節移到 references/），doc-update v1.4.0 加提議編號、記憶附查證、單向門判準；新增設計類 3 個：anti-ai-look v0.1.0、design-review v0.1.0、design-md-init v0.1.0；個人 plugin 新增 design／research／teaching，marketplace 搬到 `~/.agents/marketplace/`，見「作用中安裝位置」；2026-11-11 — plugin 補測後修正：stack-review v1.9.0 加 React web 清單、requirements v1.7.3、doc-update v1.3.1、figma-to-requirements v1.0.2、project-documentation v2.2.2、tdd 本機修改、新增 flutter-ui-compare v0.1.1；Claude Code 改由個人 plugin 載入，見「作用中安裝位置」；2026-11-11 — stack-review v1.8.0 加 iOS 與 React Native 清單；2026-11-11 — 四個 v3 機制加退場條件：doc-update v1.3.0 Step 8 結案補追蹤、doubt-check v0.3.2；2026-11-11 — doubt-check v0.3.1 加退場條件；2026-11-11 — 共用元件／全站樣式納入 doubt-check：requirements v1.7.2、doubt-check v0.3.0；2026-11-11 — source-driven 補「官方文件不全以 lock 版本型別為準」：requirements v1.7.1、stack-review v1.7.1；2026-11-11 — doubt-check 改由任務文件標記觸發：requirements v1.7.0、stack-review v1.7.0、doubt-check v0.2.0；2026-11-09 — 借來的做法整合（流程 v3）：requirements v1.6.0、stack-review v1.6.0、doc-update v1.2.0、新增 doubt-check v0.1.0；2026-11-09 — Matt Pocock 截長補短：新增 mattpocock-skills（7 個共用）；requirements v1.5.0 需求模糊叫 grilling；stack-review v1.5.0 加 spec 審查；2026-10-21 — point-reading-diy v0.4.0：打包流程完成、Dear Zoo 實測成功；multiagent-handoff v0.6.0 加「建議記憶」（銜接長期記憶 `~/.agents/memory/`）；handoff 改名為 multiagent-handoff v0.5.0；2026-10-20 新增 handoff v0.4.1：跨 AI agent 專案接力；7 個自訂 skill 改為跨工具共用安裝於 `~/.agents/skills/`，ai-pair 留在 Claude，見「作用中安裝位置」）
 > 說明：本文件整理所有自訂 Skill 的名稱、描述、用途與版本號
 
 ---
@@ -1114,9 +1114,9 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 | 欄位 | 內容 |
 |------|------|
 | **名稱** | `doubt-check` |
-| **版本** | `0.3.3` |
+| **版本** | `0.3.4` |
 | **路徑** | `dev/doubt-check/`（備份）；作用中本體 `~/.agents/skills/doubt-check/` |
-| **最後更新** | 2026-11-24 |
+| **最後更新** | 2026-11-30 |
 
 **來源：** 改寫自 `addyosmani/agent-skills` 的 doubt-driven-development（MIT，附 `LICENSE-addyosmani`）。
 
@@ -1126,6 +1126,10 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 
 **觸發：** 認證／TaskManager、路由與權限、跨服務 enum／DTO、狀態管理結構、資料表排序與欄寬、不可逆操作，或要宣稱型別驗不出的性質；專案有風險清單時以專案為準。改文字／樣式／改名不觸發。
 
+**v0.3.4（2026-11-30）：** 跨模型的 agy 參考指令改成 `agy --mode plan --sandbox --add-dir <其他 repo> --settings '{"permissions":{"allow":["read_file(*)", command(cat／grep／sed／ls／find／head／rg)]}}' -p …`，並註明 `--settings` 的 allow 會**整份取代**全域清單、不是合併，一定要列 `read_file(*)`；不帶 `--settings` 時 headless 讀檔與指令沒人核准會直接失敗；`--add-dir` 只在要對照工作區外的程式時加。
+
+> 🔎 **起因**：2026-11-26 額度分配（b2b-manager）doubt-check 跨模型照原參考指令 `agy --mode plan -p …` 跑，第 1 輪指令權限失敗、第 2 輪讀檔被拒沒有輸出（使用者選跳過）；任務 3 補上完整權限清單後 3 輪都正常。可用指令原本只記在該任務文件「agy 指令」，這次搬回 skill。
+
 **v0.3.3（2026-11-24）：** 常見藉口表補「改動才幾行，先寫完再審」：小改動的草稿就是那幾行虛擬碼，先寫草稿幾乎不花時間。起因：v3 追蹤表 8.4 有 3 張卡做出「等最後 stack-review 再一起看」，其中發票申請任務 4、帳戶異動紀錄任務 2 都是小改動先寫才審；依 8.4 條件改成強制步驟（另見 flutter-ui-compare v0.1.6）。
 
 **v0.3.1（2026-11-11）：** 加退場條件：從 0.2.0 起算接下來 3 張標記的卡都沒找到要修的問題、或標記規則沒發揮作用，就移除並把檢查點併進 stack-review；追蹤表在桌面〈v3實測報告〉。
@@ -1134,7 +1138,7 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 
 **v0.2.0（2026-11-11）：** 任務文件標了「需 doubt-check」的任務一定要跑，時機是寫程式之前（用草稿當產物），不要做完才補審；文件註明已複查的，實作偏離就重審。跨模型改成每次叫用只在第 1 輪後問一次（原本每輪都問）。
 
-**跨模型：** 每次叫用問使用者一次（Copilot CLI、Codex、agy 或跳過）；每次呼叫都要使用者確認完整指令並授權，一律唯讀（`codex exec --sandbox read-only`、`agy --mode plan`、`copilot --deny-tool`）；非互動情境一律跳過並寫明。
+**跨模型：** 每次叫用問使用者一次（Copilot CLI、Codex、agy 或跳過）；每次呼叫都要使用者確認完整指令並授權，一律唯讀（`codex exec --sandbox read-only`、`agy --mode plan --sandbox --settings <唯讀 allow 清單>`、`copilot --deny-tool`）；非互動情境一律跳過並寫明。
 
 **分工：** doubt-check（④ 中途、單一決定）／stack-review（⑤ 做完、整個 diff）／ai-pair（整個任務一開始就複雜）。
 
@@ -1815,6 +1819,7 @@ Wiki 內容歸屬對齊檢查。掃描所有 wiki 條目，逐一判斷每個「
 | **flutter-ui-compare** | **0.1.3** | **2026-11-20** | **dev** | **KNOWN-CAUSES 補「多行輸入框第一行文字比 Flutter 高約 20px」：Flutter 輸入元件空 title 仍佔一行（工單申請實測差 22px）** |
 | **flutter-ui-compare** | **0.1.4** | **2026-11-20** | **dev** | **KNOWN-CAUSES 補「同一個元件在不同頁面文字差 1px」：置中後落在半像素，Chrome 依位置進位（共用表格表頭實測）** |
 | **doubt-check** | **0.3.3** | **2026-11-24** | **dev** | **常見藉口補「改動才幾行，先寫完再審」（v3 追蹤表 8.4 判斷）** |
+| **doubt-check** | **0.3.4** | **2026-11-30** | **dev** | **agy 參考指令補 `--sandbox`、`--settings` 唯讀權限清單（allow 整份取代全域，要列 `read_file(*)`）、`--add-dir`** |
 | **flutter-ui-compare** | **0.1.6** | **2026-11-24** | **dev** | **第 8 步：修正動到共用元件／全站樣式時 commit 前先跑 doubt-check（v3 追蹤表 8.4 判斷）** |
 | **flutter-ui-compare** | **0.1.5** | **2026-11-24** | **dev** | **KNOWN-CAUSES 補 3 條：Flutter 表格長文字換行被裁、對話框打開就聚焦框線（antd 焦點鎖）、單一下拉選項較高（自訂 optionBuilder／ListTile）（帳戶異動紀錄實測）** |
 | **flutter-ui-compare** | **0.1.7** | **2026-11-25** | **dev** | **KNOWN-CAUSES 補 2 條：Material `Icon` 佔正方形、`Column` 靠左時方框只包到內容寬；第 4 步加「先試 semantics 樹」（幫助中心實測）** |
