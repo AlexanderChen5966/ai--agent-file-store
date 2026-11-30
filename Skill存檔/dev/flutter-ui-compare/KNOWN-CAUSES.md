@@ -24,3 +24,9 @@
 | Flutter 表格的長文字（日期時間、長名稱）換成兩行、第二行被裁掉一半，網頁是一行 | Flutter 儲存格左右各有內距（b2b-manager `DataCellWithTip` 左右 8），加上字距後放不下就換行；列高固定、上下內距又佔掉高度，第二行只剩半截 | 欄寬 − 欄距 − 左右內距，和文字寬比較；看 Flutter 儲存格 widget 的 padding | Flutter 既有問題，由使用者決定照做或維持一行（b2b-manager 帳戶異動紀錄：維持一行） |
 | 對話框一打開，裡面第一個下拉或輸入框就是聚焦框線（Flutter 是一般框線） | UI 套件的對話框焦點鎖會把焦點放進第一個可聚焦的元素（antd Modal） | 打開後讀 `document.activeElement` | 關掉焦點鎖（antd 6：`focusable={{ trap: false }}`），焦點留在對話框本身 |
 | 某個下拉的選項比網頁高（例：49 對 40），同一頁其他下拉一致 | Flutter 那個下拉自訂了 `optionBuilder`，用 `ListTile`（最小高 48）加分隔線，不走元件預設的選項 | 讀該下拉有沒有傳 `optionBuilder`；量相鄰兩個選項的間距 | 網頁那個下拉單獨設選項最小高，照實測的間距（b2b-manager `SLSelect` 的 `optionHeight`） |
+| 一整區（例：左欄的標題、搜尋、總額）比 Flutter 低一截，但區內各元素的間距一致 | Flutter `Align`（`centerLeft` 等）放在高度不限的 `SingleChildScrollView` 裡，只長到內容高，再由 `Stack` 放在左上角：**實際沒有垂直置中** | 看外層是不是 `SingleChildScrollView`／高度不限；Flutter 該區頂端是否等於內容區頂端 | 網頁改成靠上，不照字面做置中（b2b-manager 額度分配：低了 25px） |
+| 固定寬的區塊在窄視窗時比 Flutter 寬、整欄往外超出 | Flutter `Container(width: N)` 在 loose constraints 下，可用寬度不足時會被縮到可用寬度 | 窄視窗量 Flutter 該區寬度，小於原始碼寫的 N | 網頁加 `max-width: calc(100% − 外距)`；或依可用寬度改欄數（b2b-manager 額度分配卡片格線 1180 被縮到 1122） |
+| icon＋文字的列比 Flutter 矮 1px，往下逐列累積 | Flutter `FaIcon` 的**高**＝FontAwesome 字型行高：size ×（hhea ascent 459＋descent 75）/ unitsPerEm 512 ≈ 1.043 × size（24 → 25.03），不是 size | 讀 FA 字型 hhea（`fa-solid-900.ttf`）；Flutter 兩列的間距比網頁多 1px／列 | 該列外包高 `round(1.043 × size)`、內容靠下對齊（b2b-manager 額度分配卡片「可用額度」列：25） |
+| 格線裡的卡片比 Flutter 窄幾 px，越右邊的欄差越多 | 網頁常駐捲軸佔掉內容寬（例：6px），Flutter `Scrollbar` 疊在內容上、不佔寬 | 差值 ≈ 捲軸寬 ÷ 欄數；捲動容器的 `clientWidth` 比外框少捲軸寬 | 捲動區往右多出捲軸寬（`width: calc(100% + 捲軸寬)`）＋`scrollbar-gutter: stable`，內容寬恆為容器寬、捲軸落在外距裡 |
+| 文字按鈕比 Flutter 高 2px | 原生 `<button>` 預設上下 padding 1px | 讀 `getComputedStyle(button).paddingBlock` | `padding-block: 0` |
+| 固定高的卡片裡，各列（標題、間距）都比原始碼寫的矮一點 | 網頁卡片是固定高的 flex column，內容比卡片高時各子元素被等比壓縮；Flutter `Column` 是超出、不壓縮 | 量各子元素高度：都略小於原始碼值（例：50 → 48、14 → 13.5） | 子元素 `flex-shrink: 0`（Tailwind `*:shrink-0`） |

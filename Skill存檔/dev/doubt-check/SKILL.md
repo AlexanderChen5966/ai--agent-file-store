@@ -2,7 +2,7 @@
 name: doubt-check
 description: 開發中途對單一高風險決定做對抗式複查：派一個沒有前情的 reviewer 專門找錯（只給產物與契約，不給結論），可經使用者同意再找另一家模型（Copilot／Codex／agy 唯讀）。用在要定案會動到認證流程、路由與權限、跨服務 enum／DTO 契約、狀態管理結構、資料表排序與欄寬、共用元件或全站樣式、資料遷移等不可逆操作的寫法時，或要宣稱「這樣是安全的／不會影響其他頁」這類看不出來的性質時。任務文件的實作任務標了「需 doubt-check」時，實作到那個決定、寫程式之前一定要用。改單一頁面的文字或樣式、改名、照明確指示做的小改動不要用。觸發詞：doubt、複查這個決定、幫我挑毛病、這樣安全嗎。
 metadata:
-  version: 0.3.4
+  version: 0.3.5
   last-updated: 2026-11-30
   source: 改寫自 addyosmani/agent-skills 的 doubt-driven-development（MIT，授權見 LICENSE-addyosmani）
 ---
@@ -180,7 +180,7 @@ doubt-check：<主張一句話>
 - 3 張都沒找到要修的問題，或標記規則實際上沒有發揮作用（標了卻沒跑、該標的沒標）→ **移除本 skill**，把高風險決定的檢查點併進 stack-review
 - 至少 1 張找到要修的問題 → 保留，下一次檢討時再看
 
-紀錄放在桌面〈開發流程升級_2026-11-09/v3實測報告_02-log-drawer.md〉第 8 節的 doubt-check 追蹤表，由 doc-update Step 8 在結案時補。
+紀錄放在 `~/Desktop/開發流程升級_2026-11-09/alexanderchen5966-marketplace/tmp/v3實測報告_02-log-drawer.md` 第 8 節的 doubt-check 追蹤表，由 doc-update Step 8 在結案時補。
 
 ## 與其他工具的分工
 
