@@ -30,3 +30,6 @@
 | 格線裡的卡片比 Flutter 窄幾 px，越右邊的欄差越多 | 網頁常駐捲軸佔掉內容寬（例：6px），Flutter `Scrollbar` 疊在內容上、不佔寬 | 差值 ≈ 捲軸寬 ÷ 欄數；捲動容器的 `clientWidth` 比外框少捲軸寬 | 捲動區往右多出捲軸寬（`width: calc(100% + 捲軸寬)`）＋`scrollbar-gutter: stable`，內容寬恆為容器寬、捲軸落在外距裡 |
 | 文字按鈕比 Flutter 高 2px | 原生 `<button>` 預設上下 padding 1px | 讀 `getComputedStyle(button).paddingBlock` | `padding-block: 0` |
 | 固定高的卡片裡，各列（標題、間距）都比原始碼寫的矮一點 | 網頁卡片是固定高的 flex column，內容比卡片高時各子元素被等比壓縮；Flutter `Column` 是超出、不壓縮 | 量各子元素高度：都略小於原始碼值（例：50 → 48、14 → 13.5） | 子元素 `flex-shrink: 0`（Tailwind `*:shrink-0`） |
+| 某個區塊（例：表格外框）比 Flutter 高 3～4px，上方元素的間距看起來都對 | 網頁 block 版面上下相鄰的 margin 會合併成較大的那個（例：搜尋列 margin-bottom 20＋卡片 margin 4 → 20）；Flutter `Column` 的間距是相加（24） | 量上方元素底部到區塊頂端的距離，等於兩個 margin 中較大的那個 | 外層改成 `display: flex; flex-direction: column`（flex 不合併 margin）（b2b-manager 發票下載列表：表格上緣差 3px） |
+| Flutter 的框線按鈕（只有 icon）比原始碼推的窄，例：約 55 而不是 64 | M3 `FilledButton`／`OutlinedButton` 最小 64×40，但桌面平台預設 `VisualDensity.compact`，最小寬高各減 8 → 56×32；高度再由內容撐開 | 量 Flutter 按鈕寬；看 `styleFrom` 有沒有覆寫 `minimumSize`／`visualDensity` | 網頁最小寬照 56（b2b-manager 發票下載列表的設定捷徑：64 → 56） |
+| 對話框標題以下的元素全部比 Flutter 低約 1～2px | 18px 標題在 Flutter 是 26 高的行盒；網頁沒指定行高時（`normal`）約 27.6，標題下方每一段都往下推 | semantics 樹量 Flutter 標題節點高（26），網頁讀 `getComputedStyle(標題).lineHeight` | 標題加 `line-height: 26px`（b2b-manager 發票的三個下載對話框） |
