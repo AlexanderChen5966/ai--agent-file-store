@@ -14,6 +14,7 @@
 | 輸入框、下拉的文字距左框不同 | Flutter 輸入元件的內距是「框線＋padding＋contentPadding」相加，和 UI 套件預設不同 | 讀 Flutter widget 原始碼把三個值相加 | 調整網頁元件的 `padding-inline-start` |
 | 標題列比 Flutter 高幾 px | `inline-flex` 對齊 baseline，放在標題元素裡會多出下伸部空白 | 把 display 改成 `flex` 後重量 | 用 block 層級的 flex |
 | hover 時網頁變色、Flutter 不變 | Flutter InkWell 的墨水被父層 `Container(color:)` 蓋住 | 在 Flutter 上真實 hover 截圖 | 以 Flutter 實測為準，網頁不加 hover 底色 |
+| Flutter 按鈕 hover 看起來不變色，其實有疊色（網頁照目視做成不變色） | `styleFrom(foregroundColor: Colors.transparent)` 的透明色是 alpha 0 的**黑**，`styleFrom` 拿前景色推 overlay：hover 疊黑 8%、按下再疊（b2b-manager `PositiveButton`）；沒設前景色也沒設 `overlayColor` 的按鈕則用 M3 預設主色 #6750A4 的 8% | 在 Flutter 上 hover 前後讀同一點的 canvas 像素（例：0,156,222 → 0,144,205），不要只看截圖 | 照實測疊色；停用照 M3 預設 onSurface 12% 半透明 |
 | 停用的按鈕 Flutter 仍有 tooltip | Flutter `IconButton` 有 tooltip 時停用也會顯示 | 在 Flutter 上 hover 停用的按鈕 | 網頁停用狀態保留 tooltip |
 | 下拉選單可見高度差很多 | UI 套件的選單高度上限和 Flutter 元件不同（antd Select 預設 256） | 讀 Flutter 下拉元件的上限 | 設定網頁元件的選單高度 |
 | icon 粗細或形狀略有不同 | 兩邊 icon 字型版本不同（例：FontAwesome Pro 對免費版） | 比對兩邊載入的字型檔 | 由使用者決定 |
