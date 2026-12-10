@@ -6,6 +6,7 @@
 |---|---|---|---|
 | Flutter 文字比網頁寬 3～5%（數字多的更明顯） | Flutter `ThemeData` 沒關 Material 3，TextTheme 帶字距：bodyMedium 0.25、titleSmall／labelLarge 0.1、bodySmall 0.4、bodyLarge 0.5 | 字數 × 字距 ≈ 寬度差 | 網頁對應的文字加同樣的 `letter-spacing` |
 | 按鈕裡的文字字型或字寬不對 | 原生 `<button>` 不繼承字型與字距（Chrome 預設 Arial、字距 normal） | 讀 `getComputedStyle(button).fontFamily` | 全站樣式加 `button { font-family: inherit; letter-spacing: inherit }` |
+| 多行輸入框（`<textarea>`）的字寬、行高或框高和 Flutter 不同 | 原生 `<textarea>`／`<input>` 不繼承頁面字型與字距（Chrome 的 textarea 預設 monospace），行高 `normal` 也和 Flutter TextField（M3 bodyLarge：16px、字距 0.5、行高 1.5）不同 | 讀 `getComputedStyle(textarea)` 的 `fontFamily`、`letterSpacing`、`lineHeight` | 該元件設 `font-family: inherit`，字距與行高照 Flutter（bodyLarge 為 0.5、24px）；框高再照 Flutter 的 contentPadding 調上下內距 |
 | 固定高度的區塊比 Flutter 高（差值剛好是上下 padding 或框線） | Flutter `Container(height:, padding:)` 的 height 含 padding；網頁元素是 `content-box`（關掉 CSS reset 的專案、antd Modal 內部都是） | 高度差 = padding＋框線 | 該元素加 `box-sizing: border-box` |
 | 同一個共用元件，在不同頁面量到的文字位置差 1px（有的頁一致、有的頁差 1） | 置中後的位移落在半像素（例：(46 − 23) / 2 = 11.5），Chrome 依元素在頁面上的位置把半像素進位到上或下 | DOM 讀文字元素的 `getBoundingClientRect().top`，小數是 .5 就是這個原因 | 調整外層高度或內距，讓置中後的位移是整數（b2b-manager 表頭：內容區上方留 1，(45 − 23) / 2 = 11） |
 | 多行或單行文字的區塊高度不同 | Flutter 文字行高約 1.5 倍（NotoSansTC）；但 `SLText` 單行文字實測比 1.5 倍矮：15px→21、16px→23.3、18px（`IconLabel`）→27、18px 對話框標題→26、20px→29、22px→31。網頁 `normal` 每行多 2～3px，逐列往下累積 | semantics 樹量 Flutter 文字節點高；網頁讀 `getComputedStyle(文字).lineHeight` | 照實測值給 `line-height`（b2b-manager 儀表板：新交易列距 96→92、卡片標題 30.7→29）；沒實測過的字級才用 1.5 |
