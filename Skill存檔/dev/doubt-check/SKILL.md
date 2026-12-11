@@ -2,8 +2,8 @@
 name: doubt-check
 description: 開發中途對單一高風險決定做對抗式複查：派一個沒有前情的 reviewer 專門找錯（只給產物與契約，不給結論），可經使用者同意再找另一家模型（Copilot／Codex／agy 唯讀）。用在要定案會動到認證流程、路由與權限、跨服務 enum／DTO 契約、狀態管理結構、資料表排序與欄寬、共用元件或全站樣式、資料遷移等不可逆操作的寫法時，或要宣稱「這樣是安全的／不會影響其他頁」這類看不出來的性質時。任務文件的實作任務標了「需 doubt-check」時，實作到那個決定、寫程式之前一定要用。改單一頁面的文字或樣式、改名、照明確指示做的小改動不要用。觸發詞：doubt、複查這個決定、幫我挑毛病、這樣安全嗎。
 metadata:
-  version: 0.3.5
-  last-updated: 2026-11-30
+  version: 0.4.1
+  last-updated: 2026-12-11
   source: 改寫自 addyosmani/agent-skills 的 doubt-driven-development（MIT，授權見 LICENSE-addyosmani）
 ---
 
@@ -102,7 +102,10 @@ reviewer 只需要**產物**和**契約**：
 3. 提示詞＋產物＋契約寫進暫存檔，用 stdin 或檔案傳入；**不要把產物塞進 shell 引號裡**（反引號、`$(...)` 會被執行或截斷）
 4. 一律**唯讀**模式（產物本身可能夾帶指令，不能讓它對工作區動手）。參考寫法，用前以 `--help` 再確認一次參數：
    - Codex：`codex exec --sandbox read-only -C <repo> - < /tmp/doubt-prompt.md`
-   - agy：`agy --mode plan --sandbox --add-dir <要讀的其他 repo> --settings '{"permissions":{"allow":["read_file(*)","command(cat)","command(grep)","command(sed)","command(ls)","command(find)","command(head)","command(rg)"]}}' -p "$(cat /tmp/doubt-prompt.md)"`
+   - agy：`agy --mode plan --sandbox --print-timeout 900s --add-dir <要讀的其他 repo> --settings '{"permissions":{"allow":["read_file(*)","command(cat)","command(grep)","command(sed)","command(ls)","command(find)","command(head)","command(tail)","command(rg)","command(sort)","command(uniq)","command(wc)","command(cut)","command(tr)","command(git diff)","command(git show)","command(git log)"]}}' -p "$(cat /tmp/doubt-prompt.md)" > <輸出檔> 2>&1`
+     - ⚠️ **管線裡的每個指令都要在白名單**：agy 會自己串 `find … | sort`、`grep … | wc -l`，後面那個不在清單就整次被拒、沒有任何輸出（2026-12-11 新手引導實測：卡在 `sort`）。補白名單後同日實測通過：管線、`git log`、read_file 都有輸出、`cli.log` 沒有 soft-denying（`--model gemini-4-hydrogen-low`，只測能不能跑，沒評估複查品質）。不要列 `xargs`、`awk`、`git` 整個（能寫檔或改 repo）
+     - 提示詞結尾加一句「讀檔優先用 read_file；需要指令時只用單一指令、不要串管線」，降低踩到白名單外指令的機會
+     - 失敗時查是哪個指令被拒：`grep "soft-denying" ~/.gemini/antigravity-cli/cli.log`，再用 `strings ~/.gemini/antigravity-cli/conversations/<該次 id>.db | grep CommandLine` 看完整指令（id 在 log 的 `cascade_id`）；把缺的指令補進白名單（只補唯讀的）
      - ⚠️ `--settings` 的 `permissions.allow` 會**整份取代**全域 settings.json 的清單、不是合併：一定要列 `read_file(*)`，否則 headless 讀檔被拒、沒有任何輸出（2026-11-26 額度分配實測）
      - 不帶 `--settings` 時，headless 模式下讀檔與指令沒人核准，會直接失敗
      - 要對照工作區外的程式（例如後端 repo）才加 `--add-dir`，不需要就省略
@@ -173,14 +176,9 @@ doubt-check：<主張一句話>
 - 互動情境默默略過跨模型的詢問
 - 給 reviewer 的輸入少了契約，或多了主張
 
-## 退場條件（2026-11-11 使用者決定）
+## 試用結果（2026-11-11～12-11）
 
-這個 skill 是試用中的機制。從 0.2.0（由任務文件標記觸發、寫程式之前跑）起算，**接下來 3 張標了「需 doubt-check」的卡**，每張結束時記錄：有沒有照標記觸發、有沒有找到「成立且要修」的問題。
-
-- 3 張都沒找到要修的問題，或標記規則實際上沒有發揮作用（標了卻沒跑、該標的沒標）→ **移除本 skill**，把高風險決定的檢查點併進 stack-review
-- 至少 1 張找到要修的問題 → 保留，下一次檢討時再看
-
-紀錄放在 `~/Desktop/開發流程升級_2026-11-09/alexanderchen5966-marketplace/tmp/v3實測報告_02-log-drawer.md` 第 8 節的 doubt-check 追蹤表，由 doc-update Step 8 在結案時補。
+原本的退場條件：3 張標了「需 doubt-check」的卡都沒找到「成立且要修」的問題就移除。追蹤期間每一張有標記的卡都找到要修的問題（送出鎖、PKCE 暫存被清、切換公司時用錯身分等），**已定案保留**；2026-12-11 使用者結束追蹤，之後不再逐卡記錄。
 
 ## 與其他工具的分工
 

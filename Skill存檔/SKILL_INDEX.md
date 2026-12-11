@@ -1,6 +1,6 @@
 # Skill 索引總覽
 
-> 整理日期：2026-05-25（最後更新：2026-12-10 — flutter-ui-compare v0.1.16：KNOWN-CAUSES 補「Flutter 按鈕 hover 看起來不變色其實有疊色：`foregroundColor: Colors.transparent` 是 alpha 0 的黑，styleFrom 推出 hover 疊黑 8%」（批量車輛編輯實測）；2026-12-09 — flutter-ui-compare v0.1.15：KNOWN-CAUSES 補「原生 `<textarea>` 不繼承字型與字距（預設 monospace）、行高和 Flutter TextField 不同」（車輛批次刪除實測）；2026-12-08 — flutter-ui-compare v0.1.14：KNOWN-CAUSES 補「個別 Drawer 的 `_title` 自訂字級（車輛 16，非共用 20）造成整列偏移」（車輛列表實測）；2026-12-08 — flutter-ui-compare v0.1.13：KNOWN-CAUSES 補「`SLInputTextField` 預設上下 12（列高 65）、`isDisabled` 欄位高 39 文字左 17」（司機編輯實測）；2026-12-08 — flutter-ui-compare v0.1.12：KNOWN-CAUSES 補「M3 彈出選單：MenuItemButton 桌面多 8px 內距、面板上下實測 0」（司機列表實測）；2026-12-08 — flutter-ui-compare v0.1.11：KNOWN-CAUSES 補 2 條（fl_chart 圖表的 Y 軸／格線／組距算法、ChoiceChip 實際寬＝chipWidth＋2；首頁儀表板圖表實測）；2026-12-03 — flutter-ui-compare v0.1.10：KNOWN-CAUSES 行高改實測表（15→21、16→23.3、20→29、22→31）、補「置中內容因捲軸偏移一半」（儀表板實測）；2026-12-01 — flutter-ui-compare v0.1.9：KNOWN-CAUSES 補 3 條（block 相鄰 margin 合併、M3 按鈕桌面最小寬 56、18px 標題行盒 26；發票下載列表實測）；2026-11-30 — doc-update v1.4.1、doubt-check v0.3.5：追蹤檔路徑更正；2026-11-30 — flutter-ui-compare v0.1.8：第 1 步要比側選單展開與收起，KNOWN-CAUSES 補 6 條（額度分配實測）；2026-11-30 — doubt-check v0.3.4：agy 參考指令補 `--sandbox`、`--settings` 唯讀權限清單、`--add-dir`（原指令 headless 讀檔被拒）；2026-11-25 — flutter-ui-compare v0.1.7：KNOWN-CAUSES 補 2 條（Material `Icon` 佔正方形、`Column` 靠左時方框只包到內容寬），第 4 步加「先試 semantics 樹」量 Flutter 座標；2026-11-24 — 「doubt-check 跑太晚」改成強制步驟（v3 追蹤表 8.4 判斷）：flutter-ui-compare v0.1.6 比對後修正動到共用元件時 commit 前先跑 doubt-check；doubt-check v0.3.3 常見藉口補「改動才幾行，先寫完再審」；2026-11-24 — flutter-ui-compare v0.1.5：KNOWN-CAUSES 補 3 條（Flutter 表格長文字換行被裁、對話框打開就聚焦框線、單一下拉選項較高）；2026-11-20 — flutter-ui-compare v0.1.4：KNOWN-CAUSES 補「同一個元件在不同頁面文字差 1px」（置中後落在半像素）；2026-11-20 — flutter-ui-compare v0.1.3：KNOWN-CAUSES 補「多行輸入框第一行文字比 Flutter 高約 20px」（Flutter 輸入元件空 title 仍佔一行）；2026-11-19 — raw-pipeline v1.10.0：建條目改三條路徑（單篇 ≥50 獨立建／同主題合計 ≥50 合併建／低分補進既有條目），新增待合併清單 outputs/raw-pipeline-pending.md；2026-11-19 — flutter-ui-compare v0.1.2：KNOWN-CAUSES 補「icon 後面的文字左右偏移」（FaIcon 寬度＝字形寬，Pro 換免費 icon 會偏移）；2026-11-13 — 流程 v5（借 slc marketplace 的做法）：requirements v1.8.0、stack-review v1.10.0 改薄入口（細節移到 references/），doc-update v1.4.0 加提議編號、記憶附查證、單向門判準；新增設計類 3 個：anti-ai-look v0.1.0、design-review v0.1.0、design-md-init v0.1.0；個人 plugin 新增 design／research／teaching，marketplace 搬到 `~/.agents/marketplace/`，見「作用中安裝位置」；2026-11-11 — plugin 補測後修正：stack-review v1.9.0 加 React web 清單、requirements v1.7.3、doc-update v1.3.1、figma-to-requirements v1.0.2、project-documentation v2.2.2、tdd 本機修改、新增 flutter-ui-compare v0.1.1；Claude Code 改由個人 plugin 載入，見「作用中安裝位置」；2026-11-11 — stack-review v1.8.0 加 iOS 與 React Native 清單；2026-11-11 — 四個 v3 機制加退場條件：doc-update v1.3.0 Step 8 結案補追蹤、doubt-check v0.3.2；2026-11-11 — doubt-check v0.3.1 加退場條件；2026-11-11 — 共用元件／全站樣式納入 doubt-check：requirements v1.7.2、doubt-check v0.3.0；2026-11-11 — source-driven 補「官方文件不全以 lock 版本型別為準」：requirements v1.7.1、stack-review v1.7.1；2026-11-11 — doubt-check 改由任務文件標記觸發：requirements v1.7.0、stack-review v1.7.0、doubt-check v0.2.0；2026-11-09 — 借來的做法整合（流程 v3）：requirements v1.6.0、stack-review v1.6.0、doc-update v1.2.0、新增 doubt-check v0.1.0；2026-11-09 — Matt Pocock 截長補短：新增 mattpocock-skills（7 個共用）；requirements v1.5.0 需求模糊叫 grilling；stack-review v1.5.0 加 spec 審查；2026-10-21 — point-reading-diy v0.4.0：打包流程完成、Dear Zoo 實測成功；multiagent-handoff v0.6.0 加「建議記憶」（銜接長期記憶 `~/.agents/memory/`）；handoff 改名為 multiagent-handoff v0.5.0；2026-10-20 新增 handoff v0.4.1：跨 AI agent 專案接力；7 個自訂 skill 改為跨工具共用安裝於 `~/.agents/skills/`，ai-pair 留在 Claude，見「作用中安裝位置」）
+> 整理日期：2026-05-25（最後更新：2026-12-11 — doubt-check v0.4.1：agy 唯讀白名單補管線常用指令；flutter-ui-compare v0.1.17：開始前先讀 KNOWN-CAUSES、只量這頁自己的部分、網頁顯示較完整就接受；doc-update v1.5.0 移除 Step 8 退場追蹤、doubt-check v0.4.0 退場條件改成試用結果（使用者結束 v3 機制追蹤，四個機制都定案保留）；2026-12-10 — flutter-ui-compare v0.1.16：KNOWN-CAUSES 補「Flutter 按鈕 hover 看起來不變色其實有疊色：`foregroundColor: Colors.transparent` 是 alpha 0 的黑，styleFrom 推出 hover 疊黑 8%」（批量車輛編輯實測）；2026-12-09 — flutter-ui-compare v0.1.15：KNOWN-CAUSES 補「原生 `<textarea>` 不繼承字型與字距（預設 monospace）、行高和 Flutter TextField 不同」（車輛批次刪除實測）；2026-12-08 — flutter-ui-compare v0.1.14：KNOWN-CAUSES 補「個別 Drawer 的 `_title` 自訂字級（車輛 16，非共用 20）造成整列偏移」（車輛列表實測）；2026-12-08 — flutter-ui-compare v0.1.13：KNOWN-CAUSES 補「`SLInputTextField` 預設上下 12（列高 65）、`isDisabled` 欄位高 39 文字左 17」（司機編輯實測）；2026-12-08 — flutter-ui-compare v0.1.12：KNOWN-CAUSES 補「M3 彈出選單：MenuItemButton 桌面多 8px 內距、面板上下實測 0」（司機列表實測）；2026-12-08 — flutter-ui-compare v0.1.11：KNOWN-CAUSES 補 2 條（fl_chart 圖表的 Y 軸／格線／組距算法、ChoiceChip 實際寬＝chipWidth＋2；首頁儀表板圖表實測）；2026-12-03 — flutter-ui-compare v0.1.10：KNOWN-CAUSES 行高改實測表（15→21、16→23.3、20→29、22→31）、補「置中內容因捲軸偏移一半」（儀表板實測）；2026-12-01 — flutter-ui-compare v0.1.9：KNOWN-CAUSES 補 3 條（block 相鄰 margin 合併、M3 按鈕桌面最小寬 56、18px 標題行盒 26；發票下載列表實測）；2026-11-30 — doc-update v1.4.1、doubt-check v0.3.5：追蹤檔路徑更正；2026-11-30 — flutter-ui-compare v0.1.8：第 1 步要比側選單展開與收起，KNOWN-CAUSES 補 6 條（額度分配實測）；2026-11-30 — doubt-check v0.3.4：agy 參考指令補 `--sandbox`、`--settings` 唯讀權限清單、`--add-dir`（原指令 headless 讀檔被拒）；2026-11-25 — flutter-ui-compare v0.1.7：KNOWN-CAUSES 補 2 條（Material `Icon` 佔正方形、`Column` 靠左時方框只包到內容寬），第 4 步加「先試 semantics 樹」量 Flutter 座標；2026-11-24 — 「doubt-check 跑太晚」改成強制步驟（v3 追蹤表 8.4 判斷）：flutter-ui-compare v0.1.6 比對後修正動到共用元件時 commit 前先跑 doubt-check；doubt-check v0.3.3 常見藉口補「改動才幾行，先寫完再審」；2026-11-24 — flutter-ui-compare v0.1.5：KNOWN-CAUSES 補 3 條（Flutter 表格長文字換行被裁、對話框打開就聚焦框線、單一下拉選項較高）；2026-11-20 — flutter-ui-compare v0.1.4：KNOWN-CAUSES 補「同一個元件在不同頁面文字差 1px」（置中後落在半像素）；2026-11-20 — flutter-ui-compare v0.1.3：KNOWN-CAUSES 補「多行輸入框第一行文字比 Flutter 高約 20px」（Flutter 輸入元件空 title 仍佔一行）；2026-11-19 — raw-pipeline v1.10.0：建條目改三條路徑（單篇 ≥50 獨立建／同主題合計 ≥50 合併建／低分補進既有條目），新增待合併清單 outputs/raw-pipeline-pending.md；2026-11-19 — flutter-ui-compare v0.1.2：KNOWN-CAUSES 補「icon 後面的文字左右偏移」（FaIcon 寬度＝字形寬，Pro 換免費 icon 會偏移）；2026-11-13 — 流程 v5（借 slc marketplace 的做法）：requirements v1.8.0、stack-review v1.10.0 改薄入口（細節移到 references/），doc-update v1.4.0 加提議編號、記憶附查證、單向門判準；新增設計類 3 個：anti-ai-look v0.1.0、design-review v0.1.0、design-md-init v0.1.0；個人 plugin 新增 design／research／teaching，marketplace 搬到 `~/.agents/marketplace/`，見「作用中安裝位置」；2026-11-11 — plugin 補測後修正：stack-review v1.9.0 加 React web 清單、requirements v1.7.3、doc-update v1.3.1、figma-to-requirements v1.0.2、project-documentation v2.2.2、tdd 本機修改、新增 flutter-ui-compare v0.1.1；Claude Code 改由個人 plugin 載入，見「作用中安裝位置」；2026-11-11 — stack-review v1.8.0 加 iOS 與 React Native 清單；2026-11-11 — 四個 v3 機制加退場條件：doc-update v1.3.0 Step 8 結案補追蹤、doubt-check v0.3.2；2026-11-11 — doubt-check v0.3.1 加退場條件；2026-11-11 — 共用元件／全站樣式納入 doubt-check：requirements v1.7.2、doubt-check v0.3.0；2026-11-11 — source-driven 補「官方文件不全以 lock 版本型別為準」：requirements v1.7.1、stack-review v1.7.1；2026-11-11 — doubt-check 改由任務文件標記觸發：requirements v1.7.0、stack-review v1.7.0、doubt-check v0.2.0；2026-11-09 — 借來的做法整合（流程 v3）：requirements v1.6.0、stack-review v1.6.0、doc-update v1.2.0、新增 doubt-check v0.1.0；2026-11-09 — Matt Pocock 截長補短：新增 mattpocock-skills（7 個共用）；requirements v1.5.0 需求模糊叫 grilling；stack-review v1.5.0 加 spec 審查；2026-10-21 — point-reading-diy v0.4.0：打包流程完成、Dear Zoo 實測成功；multiagent-handoff v0.6.0 加「建議記憶」（銜接長期記憶 `~/.agents/memory/`）；handoff 改名為 multiagent-handoff v0.5.0；2026-10-20 新增 handoff v0.4.1：跨 AI agent 專案接力；7 個自訂 skill 改為跨工具共用安裝於 `~/.agents/skills/`，ai-pair 留在 Claude，見「作用中安裝位置」）
 > 說明：本文件整理所有自訂 Skill 的名稱、描述、用途與版本號
 
 ---
@@ -354,9 +354,16 @@ diff 動到「會從 API 回應解析的 enum 或 DTO 欄位」時檢查：
 | 欄位 | 內容 |
 |------|------|
 | **名稱** | `doc-update` |
-| **版本** | `1.4.1` |
+| **版本** | `1.5.0` |
 | **路徑** | `dev/doc-update/` |
-| **最後更新** | 2026-11-30（v1.4.1 Step 8 追蹤檔路徑更正、找不到時往子資料夾找）；2026-11-13（v1.4.0 沉澱判斷：提議編號、記憶附查證、單向門判準）；2026-11-11（v1.3.1 註明 retro 只能由使用者手動叫；v1.3.0 Step 8 退場追蹤） |
+| **最後更新** | 2026-12-11（v1.5.0 移除 Step 8 退場追蹤）；2026-11-30（v1.4.1 Step 8 追蹤檔路徑更正、找不到時往子資料夾找）；2026-11-13（v1.4.0 沉澱判斷：提議編號、記憶附查證、單向門判準）；2026-11-11（v1.3.1 註明 retro 只能由使用者手動叫；v1.3.0 Step 8 退場追蹤） |
+
+**變更（v1.5.0，2026-12-11）：移除 Step 8 退場追蹤**
+
+- 刪除 Step 8（結案時在〈v3實測報告_02-log-drawer.md〉第 8 節四張追蹤表各補一列）
+- 沉澱提議編號原本寫在 Step 8 的沉澱判斷表「備註」，改成寫在回報（寫入時一併寫進任務文件「實際實作備註」或專案結案紀錄）
+
+> 🔎 **起因**：四張追蹤表（doubt-check、source-driven、沉澱判斷、常見藉口表）都已填滿並定案保留，之後的卡只是「記錄供參考」；2026-12-11 新手引導結案後使用者決定結束追蹤。
 
 **修正（v1.4.1，2026-11-30）：Step 8 追蹤檔路徑**
 
@@ -1122,9 +1129,9 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 | 欄位 | 內容 |
 |------|------|
 | **名稱** | `doubt-check` |
-| **版本** | `0.3.5` |
+| **版本** | `0.4.1` |
 | **路徑** | `dev/doubt-check/`（備份）；作用中本體 `~/.agents/skills/doubt-check/` |
-| **最後更新** | 2026-11-30 |
+| **最後更新** | 2026-12-11 |
 
 **來源：** 改寫自 `addyosmani/agent-skills` 的 doubt-driven-development（MIT，附 `LICENSE-addyosmani`）。
 
@@ -1133,6 +1140,10 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 **流程：** 主張 → 抽出 → 質疑 → 分類（契約沒寫清楚／要修／接受的取捨／雜訊）→ 停止（最多 3 輪，之後交給使用者）。
 
 **觸發：** 認證／TaskManager、路由與權限、跨服務 enum／DTO、狀態管理結構、資料表排序與欄寬、不可逆操作，或要宣稱型別驗不出的性質；專案有風險清單時以專案為準。改文字／樣式／改名不觸發。
+
+**v0.4.0（2026-12-11）：** 「退場條件」一節改成「試用結果」：追蹤期間每張有標記的卡都找到要修的問題，已定案保留；拿掉「由 doc-update Step 8 補紀錄」（同日 doc-update v1.5.0 移除 Step 8）。起因：使用者 2026-12-11 結束 v3 機制追蹤。
+
+**v0.4.1（2026-12-11）：** 修 agy 跨模型複查：唯讀白名單補 `tail`、`sort`、`uniq`、`wc`、`cut`、`tr`、`git diff`／`git show`／`git log`，並加 `--print-timeout 900s`、輸出落檔；註明管線裡每個指令都要在白名單（不列 `xargs`、`awk`、整個 `git`）、提示詞要求單一指令不串管線、失敗時從 `cli.log` 的 `soft-denying` 與 conversations db 的 `CommandLine` 查被拒的指令。起因：新手引導任務 6 的 agy 複查因 `find … | sort` 的 `sort` 不在白名單被自動拒絕、沒有輸出；使用者決定跨模型保留在流程、先修好 agy。
 
 **v0.3.5（2026-11-30）：** 退場條件段落的追蹤檔路徑更正為 `~/Desktop/開發流程升級_2026-11-09/alexanderchen5966-marketplace/tmp/v3實測報告_02-log-drawer.md`（原本少了兩層；同日 doc-update v1.4.1 已先更正）。
 
@@ -1161,9 +1172,9 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 | 欄位 | 內容 |
 |------|------|
 | **名稱** | `flutter-ui-compare` |
-| **版本** | `0.1.16` |
+| **版本** | `0.1.17` |
 | **路徑** | `dev/flutter-ui-compare/`（備份）；作用中本體 `~/.agents/claude-only/skills/flutter-ui-compare/`（Claude 專屬，其他 agent 不讀），由個人 plugin `dev-web` 載入 |
-| **最後更新** | 2026-12-10 |
+| **最後更新** | 2026-12-11 |
 
 **描述：** 網頁畫面（React 等）與 Flutter Web 並排量測比對。用使用者的 Chrome（Claude in Chrome）真實點擊；React 用 DOM 量，Flutter（canvas）用已知元素換算截圖比例。`SKILL.md` 8 步、每步有完成條件；`KNOWN-CAUSES.md` 收 36 種已知差異（症狀、原因、驗算、修法）。
 
@@ -1214,6 +1225,8 @@ scripts/handoff.py    # 565 行：init／snapshot／new-task／run／review／se
 > 🔎 **起因**：2026-12-09 b2b-manager 車輛批次刪除對話框並排比對：車號輸入框高 78 對 Flutter 72、提示字寬不同，查到 textarea 是 monospace。doc-update 沉澱提議 S-20261209-2。
 
 **v0.1.16（2026-12-10）：** `KNOWN-CAUSES.md` 補 1 條：Flutter 按鈕 hover 看起來不變色、其實有疊色。`styleFrom(foregroundColor: Colors.transparent)` 的透明色是 alpha 0 的黑，`styleFrom` 拿前景色推 overlay，hover 疊黑 8%、按下再疊；沒設前景色也沒設 `overlayColor` 的按鈕吃 M3 預設主色 #6750A4 的 8%。驗算：hover 前後讀同一點的 canvas 像素。
+
+**v0.1.17（2026-12-11）：** 降低比對成本：第 1 步開始前先讀 `KNOWN-CAUSES.md` 的症狀欄（完成條件加「讀過」）；只量這頁自己的部分，已比對過、這次沒改的共用元件只確認位置與尺寸，共用元件在修改它的那次才完整比；第 7 步加「網頁顯示比 Flutter 完整時接受差異、不照 Flutter 改、不再問」（截字、內距換行、第二行被裁、捲軸遮按鈕、假粗體較寬），建議多一種「接受（網頁較完整）」。起因：React 遷移成效檢討（2026-12-11），畫面比對是大頁最花時間的部分（批量車輛編輯修 5 輪），且曾沒先讀 KNOWN-CAUSES 重量已知原因。
 
 > 🔎 **起因**：2026-12-10 b2b-manager 批量車輛編輯並排比對：共用 `PositiveButton` 先前目視判斷「hover 不變色」，讀像素實測 0,156,222 → 0,144,205，使用者決定改。doc-update 沉澱提議 S-20261210-1。
 
@@ -1908,3 +1921,7 @@ Wiki 內容歸屬對齊檢查。掃描所有 wiki 條目，逐一判斷每個「
 | obsidian-second-brain | — | — | **pkm** | Karpathy LLM Wiki 進化版；自動維護 Vault |
 | scientific-brainstorming | — | — | **pkm** | 開放式研究腦力激盪、跨學科連結探索 |
 | **zerospec-skills** | **0.4.3** | **2026-05-08** | **dev** | **ZeroSpec AI 文件協作系統；含 8 個指令（scan/build/spec/adr/sa/update/audit/智慧入口）；新增驗收自我測試規範** |
+| **doc-update** | **1.5.0** | **2026-12-11** | **dev** | **移除 Step 8 退場追蹤（四張表都已定案保留，使用者結束追蹤）；沉澱提議編號改寫在回報** |
+| **doubt-check** | **0.4.0** | **2026-12-11** | **dev** | **退場條件改成試用結果：每張標記的卡都找到要修的問題，定案保留；不再由 doc-update 逐卡記錄** |
+| **flutter-ui-compare** | **0.1.17** | **2026-12-11** | **dev** | **先讀 KNOWN-CAUSES、只量這頁自己的部分、網頁較完整就接受（降低比對成本）** |
+| **doubt-check** | **0.4.1** | **2026-12-11** | **dev** | **agy 唯讀白名單補 sort／wc 等管線指令、失敗查法（跨模型保留，先修 agy）** |
