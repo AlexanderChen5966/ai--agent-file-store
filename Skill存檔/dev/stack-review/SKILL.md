@@ -2,8 +2,8 @@
 name: stack-review
 description: Comprehensive code review for multiple tech stacks with automatic technology detection. Supports Flutter (Riverpod/Bloc), Java Spring Boot, Android (Java/Kotlin), iOS (Swift/Objective-C), React Native (Expo), and React web (Next.js/Vite). Use when the user requests code review (e.g., "/review", "review this code", "check my changes"), after completing feature development, or for pre-commit checks. Automatically detects project type and applies appropriate architectural standards, security checks, and best practices.
 metadata:
-  version: 1.10.0
-  last-updated: 2026-11-13
+  version: 1.10.1
+  last-updated: 2026-12-11
 ---
 
 # Code Review
@@ -56,6 +56,18 @@ after the merge — and any conflicts found later force a second review pass any
 > Real failure this rule prevents: a review ran with `git diff main...HEAD` where the local `main`
 > was 7 weeks stale. A task already merged upstream 13 days earlier had been reimplemented on the
 > branch; the review passed cleanly, and the duplicate only surfaced as merge conflicts in the MR.
+
+**Fetch even when the user gives an explicit range** (e.g. `abc123^..HEAD`) and even on a
+long-lived branch that deliberately does not merge the target (POC / migration branches). The
+range decides *what* you review; the fetch decides whether you know *what the target already has*.
+`git fetch origin` is cheap and read-only. In that case do not recommend merging — review the given
+range, and put one line in the summary: `Base: fetched origin/main; branch is N commits behind
+(not merged by design)`. If the fetch itself fails (offline, no remote), say so in the summary
+instead of silently skipping it.
+
+> 2026-12-03 and 2026-12-11 (b2b-manager React migration): both reviews were given a range on a
+> long-lived POC branch and skipped the fetch. Conclusions were unaffected, but the skip was
+> invisible in the summary — the rule above makes it explicit.
 
 #### 1b. Determine the scope
 
@@ -226,6 +238,7 @@ Before skipping a step, check this table:
 
 | Excuse | Why it doesn't hold |
 |---|---|
+| 「使用者給了範圍／這條分支本來就不合 main，不用 fetch」 | 範圍決定審什麼，fetch 決定知不知道目標分支已經有什麼；照樣 fetch，摘要寫落後幾個 commit（2026-12-03、12-11 兩次都跳過） |
 | 「本地 main 應該是新的，不用 fetch」 | 2026-07-29 b2b-manager：本地 main 落後 7 週，上游 13 天前已合併的任務被重複實作，review 乾淨通過，最後在 MR 才以合併衝突浮現 |
 | 「diff 很小，看一下就好，不用跑完整流程」 | 小 diff 一樣會改到 enum／DTO 契約；前端零 diff 的契約漂移本來就抓不到，能抓的更不能放 |
 | 「沒有任務文件，spec 審查跳過就好」 | 先照 Step 4b 的順序找；真的沒有才跳過，而且摘要要寫 `Spec: no task document, skipped` |

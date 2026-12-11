@@ -7,6 +7,7 @@ SKILL.md Step 6 輸出摘要時照本檔。
 
 **Tech Stack**: [Detected Stack]
 **Files Reviewed**: [Count] files
+**Base**: fetched origin/[target] at [short hash]; branch is [N] commits behind[ (not merged by design)] <!-- or: fetch failed: [reason] -->
 **Overall Status**: [✅ Approved / ⚠️ Needs Attention / ❌ Requires Changes]
 
 ### Critical Issues (🔴)
